@@ -71,6 +71,9 @@ Work through the steps below in order.
 
 Classify explicit graph intent before the refine fast path. Read
 `../references/graph-design.md` when the user asks to design, review, edit, or use a graph.
+For material ambiguity, ask only what observation would justify the affected transition.
+After a material user edit, show one concrete before/after outcome, including what now waits
+and what can still proceed; do this for design-only and runnable output, outside paste blocks.
 Design-only or undecided routing returns an editable draft and no launch: do not write a runnable
 contract, index entry or state. A request to generate a runnable loop from an accepted graph follows
 the normal steps; do not ask again about routes the user already authorized. Never treat a request

@@ -13,7 +13,9 @@ then feed to the host agent.
 Ask either entrypoint: **“Help me design the branches for updating an existing PR or
 opening a new one; design only.”** You get an editable Markdown draft showing what can
 run, what waits, and why. For example, a timed-out lookup holds PR creation but need not
-block drafting its description. The draft has no launch and does not change a running loop.
+block drafting its description. If you change “create” to “show me a draft first,” makeloop
+explains what now waits for approval and what can continue. It asks about unclear conditions
+only when they affect the route. The draft has no launch and does not change a running loop.
 
 To generate a runnable loop, provide the edited graph or say **“Use this graph to build the
 loop.”** Accepted closed-work routes go into one Dependency gates section in the short

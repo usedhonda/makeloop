@@ -18,8 +18,17 @@ their meaning instead of requiring a diagram language.
 | Verified no matching PR | Create one only if authorized | A successful lookup is not permission |
 | Lookup failed or timed out | Hold create/update; draft PR text | Unknown is not absent |
 
-For example, replace “create” with “prepare a draft for my review” to introduce a decision
-before publication. Show what would now be held and what can still proceed.
+Ask only about unresolved facts or decisions that change a route: for example, “What
+observation is enough to establish that no matching PR exists?” Do not re-ask an answered
+question or turn a simple loop into a graph interview. An observation to be made at run time
+does not need a question if the route for each relevant outcome is already clear.
+
+After the user edits a material decision, replay one representative observation against the
+old and new routes. State what changes, what now waits, and what can still proceed, in one or
+two sentences outside any paste block. For example: “A verified absence previously led to
+creation if authorized; now it leads to drafting and waits for your approval before publishing.
+A timed-out lookup still never authorizes creation.” Do not add an approval step unless the
+user chose it or a real authority boundary requires it.
 
 A design-only or materially undecided graph is an inline draft by default. If saving is
 requested, use a separate short Markdown path outside active contract/state/launch paths.
