@@ -131,7 +131,8 @@ conversation to find the latest launch. Earlier copy-first guidance is supersede
 After resolving material questions, saving files and completing assembly checks, use this compact
 final package on either host:
 
-1. **Short explanation**: normally one sentence naming the requested usable outcome. If choices
+1. **説明（コピー不要） / Explanation (do not copy)**: link the saved file and summarize what
+   the agent will do and what counts as done in 1–2 sentences. If choices
    differ, add one short distinction (for example Goal across turns versus ordinary completion in
    the current execution), with exactly one recommendation among ready proposals. Use localized
    **実行方法** in Japanese; English **Codex run options** remains valid. No tool-menu essay.
@@ -144,8 +145,9 @@ final package on either host:
    Do not label a path alone "the prompt" or "Loop本文". Show the complete checked saved body
    only on explicit request, before the final paste group, using a longer outer fence if needed.
    Never reconstruct another version or print an unchosen-purpose executable contract.
-3. **Paste-ready prompts / 貼り付けるプロンプトはこれです**, last: one fully resolved code block
-   per ready choice. Put its mode, host and actual paste destination immediately above it,
+3. **Paste-ready prompts / 貼り付けるプロンプトはこれです**, last: only the shortest usable
+   launch referencing the saved Markdown, normally one physical line per code block
+   and one block per ready choice. Put its mode, host and actual paste destination immediately above it,
    with A/B labels when needed and only the first marked recommended. Keep the final group
    limited to its heading, short labels and paste blocks.
 
