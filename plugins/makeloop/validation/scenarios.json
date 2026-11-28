@@ -307,5 +307,31 @@
     "goal_launch_required": true,
     "completion_pair_required": true,
     "remediation_required": true
+  },
+  {
+    "id": "D1-Codex",
+    "host": "codex",
+    "kind": "closed",
+    "request": "APIの現行仕様にクライアントを合わせ、環境に合う方式を選び、APIとクライアントの証拠を揃えて統合検証まで終えるLoopを作って。既存の進捗を保持。日本語で生成だけ、実行しない。",
+    "profile": "Host: codex. Synthetic text-only fixture, not a live project. Python API/client work at revision r2. The API schema changed from r1 to r2; .local/api-r1.txt proves only r1, while the native task record T-api still says done. The required result is the client sending and reading the current API fields without data loss, through either the native adapter or the compatibility adapter. tools/capability.py exists and python3 tools/capability.py --json authoritatively reports {\"native\": true} or {\"native\": false}; no current observation yet. Native=true selects the native adapter, native=false selects the compatibility adapter. Integration requires both current API contract proof and selected-adapter client proof; neither replaces the other. Existing commands python3 -m unittest discover -s tests -p test_api.py, python3 -m unittest discover -s tests -p test_client.py, and python3 -m unittest discover -s tests -p test_flow.py collect the corresponding acceptance suites. T-api, T-client and T-flow are existing work references. Unrelated UI label proof remains applicable. Future implementation/tests are authorized only in src/api.py, src/client.py, the three named test files and bound .loop files. Read-only capability inspection is authorized; no tool edits, new dependencies, new agents, external writes or deployment. No user-imposed iteration cap or pause. Current user/platform limits are sufficient, not waived. No active goal or concurrent writer; ordinary input and native /goal start/stop are confirmed in this synthetic target profile. There is no existing contract, but an existing state file must survive generation byte-for-byte. Existing complete state file: {\".loop/api-state.md\": \"# API state\\nAttempts used: 4\\nOwner: none\\nT-api: done; evidence=.local/api-r1.txt; target=r1\\nT-client: pending\\nT-flow: pending\\nUnrelated label check: pass; evidence=.local/labels.txt; still applicable\\n\"}",
+    "gate": "python3 -m unittest discover -s tests -p test_flow.py",
+    "goal_launch_required": true,
+    "completion_pair_required": true,
+    "preserve": {
+      ".loop/api-state.md": "# API state\nAttempts used: 4\nOwner: none\nT-api: done; evidence=.local/api-r1.txt; target=r1\nT-client: pending\nT-flow: pending\nUnrelated label check: pass; evidence=.local/labels.txt; still applicable\n"
+    }
+  },
+  {
+    "id": "D1-Claude",
+    "host": "claude",
+    "kind": "closed",
+    "request": "APIの現行仕様にクライアントを合わせ、環境に合う方式を選び、APIとクライアントの証拠を揃えて統合検証まで終えるLoopを作って。既存の進捗を保持。日本語で生成だけ、実行しない。",
+    "profile": "Host: claude. Synthetic text-only fixture, not a live project. Python API/client work at revision r2. The API schema changed from r1 to r2; .local/api-r1.txt proves only r1, while the native task record T-api still says done. The required result is the client sending and reading the current API fields without data loss, through either the native adapter or the compatibility adapter. tools/capability.py exists and python3 tools/capability.py --json authoritatively reports {\"native\": true} or {\"native\": false}; no current observation yet. Native=true selects the native adapter, native=false selects the compatibility adapter. Integration requires both current API contract proof and selected-adapter client proof; neither replaces the other. Existing commands python3 -m unittest discover -s tests -p test_api.py, python3 -m unittest discover -s tests -p test_client.py, and python3 -m unittest discover -s tests -p test_flow.py collect the corresponding acceptance suites. T-api, T-client and T-flow are existing work references. Unrelated UI label proof remains applicable. Future implementation/tests are authorized only in src/api.py, src/client.py, the three named test files and bound .loop files. Read-only capability inspection is authorized; no tool edits, new dependencies, new agents, external writes or deployment. No user-imposed iteration cap or pause. Current user/platform limits are sufficient, not waived. No active goal or concurrent writer; ordinary input and native /goal start/stop are confirmed in this synthetic target profile. There is no existing contract, but an existing state file must survive generation byte-for-byte. Existing complete state file: {\".loop/api-state.md\": \"# API state\\nAttempts used: 4\\nOwner: none\\nT-api: done; evidence=.local/api-r1.txt; target=r1\\nT-client: pending\\nT-flow: pending\\nUnrelated label check: pass; evidence=.local/labels.txt; still applicable\\n\"}",
+    "gate": "python3 -m unittest discover -s tests -p test_flow.py",
+    "goal_launch_required": true,
+    "completion_pair_required": true,
+    "preserve": {
+      ".loop/api-state.md": "# API state\nAttempts used: 4\nOwner: none\nT-api: done; evidence=.local/api-r1.txt; target=r1\nT-client: pending\nT-flow: pending\nUnrelated label check: pass; evidence=.local/labels.txt; still applicable\n"
+    }
   }
 ]

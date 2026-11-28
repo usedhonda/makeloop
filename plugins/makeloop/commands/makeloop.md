@@ -159,6 +159,12 @@ necessary new task must explain which requested outcome remains unmet without it
 objective checks within approved scope; never invent a command or silently change the goal,
 acceptance standard or authority. Ask only when that material decision cannot be derived.
 
+For closed work with actual prerequisites between work items, conditional routes or a join,
+materialize **Dependency gates** using the feedback guide. Bind the next action to current
+prerequisite evidence, distinguishing all-required inputs from selected alternatives. Omit this
+block for a simple edit/verify cycle and for open watchers; do not manufacture a task graph.
+Reuse native task references and existing state, without a second registry or scheduler.
+
 For closed work, bind a project-specific REMEDIATION SCOPE from existing user authorization,
 project instructions, manifest/lockfile, runbook and existing scripts. Include only necessary
 repairs/legitimate alternatives, their authorization source and real boundaries. Examples may
@@ -360,6 +366,7 @@ user's language, not text to copy verbatim.
 
 | Profile signal (from Step 1) | Add this block |
 | --- | --- |
+| Actual inter-task prerequisites, conditional routes or a join (closed only) | **Dependency gates**; bind evidence and route conditions in existing pending work |
 | Multi-stage verify (build + audit/regression) | **Two-stage gate** (pre-gate / post-gate, FREEZE-no-commit on regression); stop reasons `poisoned-baseline`, `regression` |
 | Self-driving harness emitting artifacts | **Observation-validity check**; stop reasons `unrecoverable-harness`, and `pinata` (crash) |
 | Baseline / golden / `scenarios/` present | **Regression-guard step**: reuse coverage; add/extend only for a concrete uncovered failure |
@@ -379,6 +386,7 @@ user's language, not text to copy verbatim.
 
 | Block | CLOSED | OPEN |
 | --- | --- | --- |
+| Dependency gates | ✅ | ❌ |
 | Two-stage gate · Regression-guard · No-progress circuit breaker · JSON done-ledger · Bootstrap · Independent completion check · Pause point · Handoff summary | ✅ | ❌ (Bootstrap is **suppressed** when kind=open) |
 | Budget · Cross-run learnings · Escalation handoff · Scheduled-loop safety | ✅ | ✅ |
 | Observation-validity check | ✅ | ↳ folded into OPEN core's Liveness/Coverage |
@@ -429,6 +437,9 @@ For a fresh supported Goal with no owner conflict, verify the initial package in
 launch with its bound lifecycle even though nothing has been configured or started. Contrast an
 actually blocked existing Goal without resume support: preserve it and report that specific gap.
 A keyword/structure check alone cannot establish these behavioral properties.
+When Dependency gates is selected, inspect a stale prerequisite, a chosen alternative versus an
+all-required join, and an unknown condition. Each must select useful work or a genuine wait under
+the existing owner, preserve mandatory criteria and avoid replaying uncertain effects.
 For changed test-stewardship/zoom-out policy, use the focused examples in feedback-design.md;
 inspect the assembled decisions, not a keyword count or a new repository-wide test audit.
 For recovery, walk a repairable missing prerequisite, an actual authentication/authority boundary,

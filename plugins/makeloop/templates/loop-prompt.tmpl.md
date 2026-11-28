@@ -347,6 +347,29 @@ RULES:
 
 # ============ OPTIONAL blocks (include per profile) ============
 
+## [actual dependencies or conditional routes · closed only] Dependency gates — fold into PLAN/DECIDE
+DEPENDENCY GATES: <gated next actions; actual prerequisite artifacts/observations and evidence
+for the applicable target/input/environment; all-required joins or observed route conditions>.
+- Use existing task/criterion references and pending-work/evidence records. A completed task
+  label alone does not establish that its result is valid for the current dependent action.
+- Gate only the action that needs that prerequisite. Distinguish knowing an input specification
+  from its implementation passing verification; keep independent upstream work available.
+- Require all applicable prerequisites at a join. For conditional alternatives, record the
+  observed value (including a valid false) and chosen route; do not wait for an evidenced
+  unselected route or turn an original mandatory criterion/review into an optional branch.
+- For prerequisite checks, on pass advance the authorized dependent action; on failure repair within
+  REMEDIATION SCOPE. On unknown, obtain the smallest useful observation or reconcile the existing
+  external result; do not guess a route or resend an uncertain effect. A real external wait keeps
+  its party and resume condition under the selected host's wait/stop rules.
+- After edits or interruption, reassess affected prerequisite evidence and preserve valid
+  unaffected proof, cumulative limits and history. Do not restart tasks or replay side effects
+  merely because a dependency needs checking.
+- For mutual waiting, diagnose the mistaken dependency or missing evidence and choose useful
+  authorized repair/discovery or independent work. Preserve real requirements and authority;
+  apply META-LOOP BRAKE instead of adding another coordinator or repeating unchanged checks.
+- Keep the existing run owner and native continuation. These are decision instructions, not
+  enforced graph execution; add no scheduler, retry policy, state schema or default limit.
+
 ## [multi-stage verify] Two-stage gate — replaces CORE VERIFY
 VERIFY — two-stage gate (never self-grade):
 - pre-gate: establish <build + baseline check> once for this target/input/environment;
