@@ -69,6 +69,13 @@ Work through the steps below in order.
 
 ## Step 0 — Parse the request (treat $ARGUMENTS as goal + directives)
 
+Classify explicit graph intent before the refine fast path. Read
+`../references/graph-design.md` when the user asks to design, review, edit, or use a graph.
+Design-only or undecided routing returns an editable draft and no launch: do not write a runnable
+contract, index entry or state. A request to generate a runnable loop from an accepted graph follows
+the normal steps; do not ask again about routes the user already authorized. Never treat a request
+to review a running loop as approval to replace its contract.
+
 For normal generation or a full redesign, follow `../references/local-learning.md` for one bounded
 personal-learning pass. CC direct command and Codex share this path; do not run it a second time
 if the entrypoint already did. Use only applicable personal rules, never change authority or
@@ -164,6 +171,12 @@ materialize **Dependency gates** using the feedback guide. Bind the next action 
 prerequisite evidence, distinguishing all-required inputs from selected alternatives. Omit this
 block for a simple edit/verify cycle and for open watchers; do not manufacture a task graph.
 Reuse native task references and existing state, without a second registry or scheduler.
+
+For graph-inclusive generation, surface one concrete improvement when it changes what can run,
+waits, or must be rechecked. Translate accepted closed-work routes into the existing Dependency
+gates only; validate each route against the evidence map and original authority. For explicitly
+requested simple graphs, show the simple cycle without adding an execution gate. For watchers,
+describe the existing observation/action/reconciliation flow without adding a closed-work block.
 
 For closed work, bind a project-specific REMEDIATION SCOPE from existing user authorization,
 project instructions, manifest/lockfile, runbook and existing scripts. Include only necessary
@@ -413,6 +426,9 @@ Mandatory safety remains in force in every generated contract:
 Final presentation follows the entrypoint SKILL.md Final output contract. Fill host launch
 templates, then check the actual final text for mode count, host/destination labels, no lifecycle
 repetition and no text after the last fence. File checks alone do not validate this presentation.
+
+For graph requests, apply the graph guide's draft/adoption checks before writing. Do not treat a
+missing observation as an unresolved design when its safe branch is already specified.
 
 Resolve execution readiness inside this invocation using the output guide before emitting any
 launch. Reconcile actual request/contract/state, remaining budget, run ownership and exposed

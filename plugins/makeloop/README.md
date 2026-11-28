@@ -8,6 +8,18 @@ goal, strict success criteria, observations, adaptive decisions, recoverable sta
 **written in your working language**. It does **not** run the loop; it produces the prompt you
 then feed to the host agent.
 
+## Design with a graph
+
+Ask either entrypoint: **“Help me design the branches for updating an existing PR or
+opening a new one; design only.”** You get an editable Markdown draft showing what can
+run, what waits, and why. For example, a timed-out lookup holds PR creation but need not
+block drafting its description. The draft has no launch and does not change a running loop.
+
+To generate a runnable loop, provide the edited graph or say **“Use this graph to build the
+loop.”** Accepted closed-work routes go into one Dependency gates section in the short
+saved contract. Chat gives a brief explanation and a short paste-ready launch when ready.
+Ordinary simple loops gain no new gates or runtime. See the [graph design guide](references/graph-design.md).
+
 ## Choose by what you want to do
 
 makeloop separates **purpose** from **execution mode**. If the goal is unclear, compare concrete

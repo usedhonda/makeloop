@@ -10,6 +10,11 @@ description: Design evidence-driven loops for a project goal or watcher, with pr
 This section governs final presentation; references supply execution semantics, not a second
 presentation policy. Apply explicit user format/mode choices first, then these defaults:
 
+For graph design-only or unresolved routes, show an editable non-runnable draft and omit the paste
+section entirely. Never overwrite an existing runnable contract with a draft. For accepted graph
+workflows, use the normal output below; keep graph details in the saved design, and keep the paste
+block to the shortest usable single line where supported.
+
 1. Under **説明（コピー不要） / Explanation (do not copy)**, state the outcome, saved design path
    and actual generated/configured/started status in 1–2 sentences.
    Keep material unresolved choices or capability gaps visible; do not print the full contract
