@@ -10,7 +10,13 @@ description: Design evidence-driven loops for a project goal or watcher, with pr
 This section governs final presentation; references supply execution semantics, not a second
 presentation policy. Apply explicit user format/mode choices first, then these defaults:
 
-1. Briefly state the outcome, saved design path and actual generated/configured/started status.
+For graph design-only or unresolved routes, show an editable non-runnable draft and omit the paste
+section entirely. Never overwrite an existing runnable contract with a draft. For accepted graph
+workflows, use the normal output below; keep graph details in the saved design, and keep the paste
+block to the shortest usable single line where supported.
+
+1. Under **説明（コピー不要） / Explanation (do not copy)**, state the outcome, saved design path
+   and actual generated/configured/started status in 1–2 sentences.
    Keep material unresolved choices or capability gaps visible; do not print the full contract
    unless requested. The saved path is a design reference, not the paste prompt.
 2. For a ready closed completion, show Goal completion first (recommended) and ordinary
@@ -18,8 +24,11 @@ presentation policy. Apply explicit user format/mode choices first, then these d
    selects the recommendation, not "Goal only". Only an explicit exclusive choice ("Goal only",
    "Goalだけ", no-Goal, bounded pass or another runtime), or real readiness limits overrides
    the pair. Open watchers and unavailable Goal controls do not get fabricated alternatives.
-3. End with **貼り付けるプロンプトはこれです** (or the user's language). Before the group say
-   to copy one block and not run both. Each label names mode, host and actual paste destination.
+3. Before the final heading, say to copy one block and not run both. Then end with
+   **貼り付けるプロンプトはこれです** (or the user's language). Below that heading put only
+   labels of the form `### A — mode | host input` and their paste blocks; the copy instruction
+   belongs above the heading. Use consecutive A/B/C labels with the actual host and destination.
+   For Japanese input destinations, use `入力欄` (for example, `Claude Code 入力欄`).
    Nothing follows the last fence. Use **実行方法** for Japanese comparisons.
 4. Fill the current host guide's launch templates; do not freely compose a setup paragraph.
    Substitute the actual contract path and user's language. Keep native syntax/conditions that
@@ -70,8 +79,12 @@ the simplest usable execution; the Final output contract above determines comple
 Preserve supplied choices. Ask only for material ambiguity; use a concise normal chat question if
 its question UI is absent. Do not require ritual confirmation for decisions already supplied.
 
-Save `.loop/<slug>.md`, seed closed `-state.md` or open `.cursor.json` only if absent, and maintain
-`.loop/INDEX.md`. Hold launch commands and the full Loop body until saving/checks are complete.
+For design-only or unresolved graph requests, return from shared Step 0 without reaching
+this save path. The shared graph guide also controls versioning and launch readiness when
+adopting changed routes for an existing contract.
+For normal ready generation, save `.loop/<slug>.md`, seed closed `-state.md` or open
+`.cursor.json` only if absent, and maintain `.loop/INDEX.md`. Hold launch commands and the
+full Loop body until saving/checks are complete.
 Follow the Final output contract above; output-guide.md supplies readiness and copy hygiene.
 Outcome-first adaptive recovery and minimum sufficient verification are default closed-loop policy;
 the user need not repeat instructions to avoid siloed work, premature blocker stops or test churn.

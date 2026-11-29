@@ -152,6 +152,11 @@ metrics or repeated assumptions. Do not repeat a launch under its earlier candid
 Long criteria/source inventories remain in the saved contract. Displaying a path or an explicitly
 requested body does not authorize executing it or creating schedules.
 
+For graph consultation, label editable material as a draft, not a launch, and omit the paste
+heading entirely. Do not write it to any path read by an existing launcher or running loop.
+For a ready graph-based loop, briefly explain the useful routing decision outside paste blocks;
+the saved contract holds the accepted execution rules.
+
 ## Copy contract
 
 - One independently usable launch per fenced `text` block (conversation input) or `sh` block

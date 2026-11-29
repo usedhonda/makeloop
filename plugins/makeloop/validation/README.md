@@ -1,5 +1,37 @@
 # Generated-output validation
 
+## Graph design assistance
+
+Run `python3 -m unittest discover -s plugins/makeloop/validation -p test_graph_replay.py`
+from the repository root. The CLI fixture proves decision comparison, not host behavior.
+For a text-only host smoke on each entrypoint, request design advice for
+“look up an existing PR, draft the description, submit”, then add review only before creation.
+Check that the host uses replay, leaves matched, timeout and prior-uncertain routes unchanged,
+and emits no launch. Repeat with an existing contract, state and index and compare their bytes.
+A normal edit/test request and a watcher without design intent must retain normal output.
+
+To decide whether to offer editable graphs automatically, compare existing prose advice with
+the editable replay in a small beginner trial (target five per group). After using the PR
+example, have participants fix a different workflow without either aid. Score one each for:
+removing an unnecessary wait with a reason, routing unknown evidence separately, and not
+repeating an external action whose outcome is unknown. Broaden only if the new median is
+at least 2/3 and at least one point above the comparison median. CLI and host checks are
+not evidence of human learning.
+
+## Dependency decisions
+
+`D1-Codex` and `D1-Claude` exercise the optional Dependency gates block with a changed API,
+an observed adapter choice and an all-required integration join. Generate from only `id`,
+`request` and `profile`; keep checker metadata and trace expectations hidden from the maker.
+`F35`–`F41` then exercise the generated contracts against stale proof, a valid false selector,
+an unknown selector, a missing join input, circular waiting, an existing continuation owner
+and an invented prerequisite that would unnecessarily serialize independent client work.
+Use the independent actor/checker procedure below, not keyword assertions as semantic proof.
+Keep a simple closed case and an open watcher as omission contrasts; those should not acquire
+this optional block. Existing state bytes and host-specific launches still use the normal checker.
+These are bounded text-only cases: they neither run a host Goal nor prove concurrency, retry,
+expiry enforcement or a model-independent improvement rate.
+
 The optional legacy prompt installer also has an isolated CLI regression suite:
 
 ```sh

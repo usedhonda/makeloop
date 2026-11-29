@@ -78,6 +78,44 @@ other-owner waits remain, checkpoint as incomplete with their conditions, not su
 Unrelated improvements
 belong in a separate proposal; they do not extend this loop's goal or budget.
 
+## Dependencies and conditional routes
+
+Select the template's **Dependency gates** block only for closed work with actual prerequisites
+between work items, conditional routes or a join. A simple edit/verify cycle needs no extra block;
+open watchers keep their trigger/cursor rules. Do not decompose work merely to draw a graph.
+
+Bind each gated next action to the prerequisite artifact or observation, its applicable target,
+input/environment and evidence pointer. Reuse existing task/criterion references; a native task's
+completed label is a locator, not proof that its result is applicable now. Put the decision in
+existing pending work/evidence/next-action records, not a new registry or mandatory state schema.
+Generation and narrow refinements still preserve existing state bytes.
+Bind only prerequisites needed by that next action: knowing the current API specification can
+enable independent client work before the API suite passes; require both proofs at their actual
+integration join, not before every upstream action.
+
+Distinguish **all-required prerequisites** from **conditional alternatives**. For a branch,
+record the observed condition and chosen route; for a join, require every applicable prerequisite.
+An observed false may legitimately select the alternative route; it is not an observation failure.
+An unselected alternative needs no execution, but its exclusion needs evidence. This must not
+make an original mandatory criterion or required review optional. An unknown condition is neither
+pass nor fail: obtain the smallest authorized observation before selecting a dependent route.
+
+| Situation | Decision to materialize in the contract |
+| --- | --- |
+| Prerequisite says done, but a relevant input changed | Reassess affected proof before dependent work; retain valid unaffected evidence |
+| A supported route was selected by a valid observation | Advance that route; do not wait for the unselected alternative as another required input |
+| A join requires API and UI proof, but only API is verified | Obtain the missing UI proof or repair; one success does not release the join |
+| Observation failed or an external write has no acknowledgement | Keep the condition unknown; reconcile the actual artifact/receipt before routing or resending |
+| Two tasks wait on each other | Diagnose the mistaken dependency or missing evidence; perform useful authorized repair/discovery without removing a real requirement |
+| Only a real external condition remains | Retain its party, evidence and resume condition; follow the selected host's wait/stop rules |
+
+An edit/verify/repair cycle may revisit a step with new evidence. Mutual waiting with no changed
+condition is not progress. Apply the existing remediation and META-LOOP BRAKE rules, continue
+independent authorized work where possible, and do not create a coordinator to monitor the same
+wait. Revalidate only affected evidence on edits/resume; do not reset completed history, budgets
+or tasks, or automatically repeat the prerequisite's side effects. Reuse the existing run owner
+and native continuation; this block supplies no retry policy, timer, scheduler or runtime lock.
+
 ## Routine perspective and test stewardship
 
 Materialize the CLOSED CORE's EXECUTE inventory and DECIDE zoom-out in the saved contract.

@@ -118,9 +118,11 @@ release only that reached pause in the saved state and retain the original scope
   A fixed schedule is a cron cadence, not a guaranteed elapsed-time timer. Capture the host's
   confirmed cron/timezone/next fire; do not invent an immediate first tick or promise exact 24h
   spacing/number of runs. For “nightly”, resolve the intended wall-clock time before scheduling.
-- Session loops have a seven-day expiry; “run-indefinitely” describes intent, not an uptime
-  guarantee. Self-paced wakeups are not restored by session resume. Do not silently recreate an
-  uncertain prior schedule. Record expiry and actual cancellation/restart status.
+- Bind expiry to the confirmed target host and existing job: creation-version rules can differ
+  from the current host's defaults. Keep the observed expiry and its evidence, not a universal
+  day count; “run-indefinitely” describes intent, not an uptime guarantee. Self-paced wakeups
+  are not restored by session resume. Do not silently recreate an uncertain prior schedule
+  or extend its expiry. Record actual cancellation/restart status.
   This does NOT mean every schedule disappears: CronCreate tasks are restored on resume except
   expired recurring tasks and elapsed one-shots; background Bash/Monitor tasks are not restored.
   Never generalize the self-paced limitation to fixed scheduled tasks.

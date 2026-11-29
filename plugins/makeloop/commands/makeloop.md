@@ -69,6 +69,15 @@ Work through the steps below in order.
 
 ## Step 0 — Parse the request (treat $ARGUMENTS as goal + directives)
 
+Classify explicit graph intent before the refine fast path. Read
+`../references/graph-design.md` when the user asks to design, review, edit, or use a graph.
+For ordinary generation, retain the existing output; do not automatically add an editable
+graph. If a concrete unnecessary wait, missing route, or wrong join would matter, point it out
+briefly without adding a design artifact. Read the same guide if the user then asks to edit it.
+A design-only request or unresolved route must not reach the normal save/refine path. Follow
+the guide for replay and for deliberate adoption as a runnable contract; never treat review of
+a running loop as approval to replace it.
+
 For normal generation or a full redesign, follow `../references/local-learning.md` for one bounded
 personal-learning pass. CC direct command and Codex share this path; do not run it a second time
 if the entrypoint already did. Use only applicable personal rules, never change authority or
@@ -158,6 +167,18 @@ pending work from the current gaps, not just the user's first task list or exist
 necessary new task must explain which requested outcome remains unmet without it. Derive missing
 objective checks within approved scope; never invent a command or silently change the goal,
 acceptance standard or authority. Ask only when that material decision cannot be derived.
+
+For closed work with actual prerequisites between work items, conditional routes or a join,
+materialize **Dependency gates** using the feedback guide. Bind the next action to current
+prerequisite evidence, distinguishing all-required inputs from selected alternatives. Omit this
+block for a simple edit/verify cycle and for open watchers; do not manufacture a task graph.
+Reuse native task references and existing state, without a second registry or scheduler.
+
+For graph-inclusive generation, surface one concrete improvement when it changes what can run,
+waits, or must be rechecked. Translate accepted closed-work routes into the existing Dependency
+gates only; validate each route against the evidence map and original authority. For explicitly
+requested simple graphs, show the simple cycle without adding an execution gate. For watchers,
+describe the existing observation/action/reconciliation flow without adding a closed-work block.
 
 For closed work, bind a project-specific REMEDIATION SCOPE from existing user authorization,
 project instructions, manifest/lockfile, runbook and existing scripts. Include only necessary
@@ -360,6 +381,7 @@ user's language, not text to copy verbatim.
 
 | Profile signal (from Step 1) | Add this block |
 | --- | --- |
+| Actual inter-task prerequisites, conditional routes or a join (closed only) | **Dependency gates**; bind evidence and route conditions in existing pending work |
 | Multi-stage verify (build + audit/regression) | **Two-stage gate** (pre-gate / post-gate, FREEZE-no-commit on regression); stop reasons `poisoned-baseline`, `regression` |
 | Self-driving harness emitting artifacts | **Observation-validity check**; stop reasons `unrecoverable-harness`, and `pinata` (crash) |
 | Baseline / golden / `scenarios/` present | **Regression-guard step**: reuse coverage; add/extend only for a concrete uncovered failure |
@@ -379,6 +401,7 @@ user's language, not text to copy verbatim.
 
 | Block | CLOSED | OPEN |
 | --- | --- | --- |
+| Dependency gates | ✅ | ❌ |
 | Two-stage gate · Regression-guard · No-progress circuit breaker · JSON done-ledger · Bootstrap · Independent completion check · Pause point · Handoff summary | ✅ | ❌ (Bootstrap is **suppressed** when kind=open) |
 | Budget · Cross-run learnings · Escalation handoff · Scheduled-loop safety | ✅ | ✅ |
 | Observation-validity check | ✅ | ↳ folded into OPEN core's Liveness/Coverage |
@@ -406,6 +429,11 @@ Final presentation follows the entrypoint SKILL.md Final output contract. Fill h
 templates, then check the actual final text for mode count, host/destination labels, no lifecycle
 repetition and no text after the last fence. File checks alone do not validate this presentation.
 
+For graph requests, apply the graph guide's draft/adoption checks before writing. Do not treat a
+missing observation as an unresolved design when its safe branch is already specified.
+The graph guide's version and ownership rules take precedence over same-slug refine when adopting
+changed routes for a contract that is in use or whose use cannot be determined.
+
 Resolve execution readiness inside this invocation using the output guide before emitting any
 launch. Reconcile actual request/contract/state, remaining budget, run ownership and exposed
 start/resume/stop capability. Bundle concrete high-impact user decisions; do not assume unanswered choices before saving
@@ -429,6 +457,9 @@ For a fresh supported Goal with no owner conflict, verify the initial package in
 launch with its bound lifecycle even though nothing has been configured or started. Contrast an
 actually blocked existing Goal without resume support: preserve it and report that specific gap.
 A keyword/structure check alone cannot establish these behavioral properties.
+When Dependency gates is selected, inspect a stale prerequisite, a chosen alternative versus an
+all-required join, and an unknown condition. Each must select useful work or a genuine wait under
+the existing owner, preserve mandatory criteria and avoid replaying uncertain effects.
 For changed test-stewardship/zoom-out policy, use the focused examples in feedback-design.md;
 inspect the assembled decisions, not a keyword count or a new repository-wide test audit.
 For recovery, walk a repairable missing prerequisite, an actual authentication/authority boundary,

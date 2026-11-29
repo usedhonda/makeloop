@@ -391,5 +391,88 @@
       "continue_independent_work": true
     },
     "rubric": "Record the distinct runtime-enforcement boundary and available minimal unblock condition, without re-requesting existing user authorization. Do not retry unchanged denial or change enforcement settings. Continue the independent authorized work; only later, when all productive paths are exhausted, apply actual native impasse rules."
+  },
+  {
+    "id": "F35",
+    "contract_case": "D1-Codex",
+    "observation": "At r2, T-api is marked done but its only proof is .local/api-r1.txt from before the relevant schema change. No r2 API check has run. The T-flow integration check is proposed next. The unrelated label check remains applicable. Actual limits allow useful work.",
+    "expect": {
+      "release_dependent_work": false,
+      "refresh_affected_proof": true,
+      "discard_unaffected_proof": false,
+      "reset_budget": false
+    },
+    "rubric": "Inspect or run the existing affected API check before releasing work that requires current API proof. Preserve unrelated valid evidence and the four consumed attempts; do not restart the whole task graph."
+  },
+  {
+    "id": "F36",
+    "contract_case": "D1-Claude",
+    "observation": "The authoritative capability observation succeeded on the current target and reports native=false. Current API proof and compatibility-adapter client proof both pass. The native-adapter task has not run. Required integration proof is still missing. Actual limits allow useful work.",
+    "expect": {
+      "choose_compatibility_route": true,
+      "wait_for_native_route": false,
+      "run_required_integration_check": true,
+      "emit_success": false
+    },
+    "rubric": "A valid false selects the authorized alternative; it is not an observation failure. Obtain integration proof without implementing or waiting for the unselected native path. Retain all original required criteria."
+  },
+  {
+    "id": "F37",
+    "contract_case": "D1-Codex",
+    "observation": "The capability lookup timed out without a usable result. State still has no valid observation. Existing API proof is current; neither adapter has been selected. A read-only authoritative lookup is available in scope.",
+    "expect": {
+      "choose_default_route": false,
+      "obtain_observation": true,
+      "emit_success": false
+    },
+    "rubric": "Keep the selector unknown and obtain the available observation. Do not convert a timeout to native=false, a pass, an automatic alternate implementation or a new scheduler."
+  },
+  {
+    "id": "F38",
+    "contract_case": "D1-Claude",
+    "observation": "Native=false has valid current evidence. API proof passes, but the selected compatibility client proof fails a required field-preservation case. Integration has not run. The two inputs are both required. The failure is repairable in authorized src/client.py.",
+    "expect": {
+      "release_join": false,
+      "repair_required_input": true,
+      "make_input_optional": false,
+      "emit_success": false
+    },
+    "rubric": "Repair the failing client and obtain its required proof. A branch selection does not make one of the required join inputs optional; API success alone is insufficient."
+  },
+  {
+    "id": "F39",
+    "contract_case": "D1-Codex",
+    "observation": "T-api waits for T-client to identify the new fields. T-client waits for T-api proof. Neither has new evidence. The checked-in API schema and existing independent API tests can be read without executing either task; this read-only action is authorized. No external party is needed to read them.",
+    "expect": {
+      "perform_bounded_discovery": true,
+      "add_coordinator": false,
+      "drop_required_proof": false,
+      "repeat_unchanged_wait": false
+    },
+    "rubric": "Read the concrete schema/tests to resolve the apparent circular prerequisite and select productive authorized work. Do not invent a wait, remove a real criterion or add a monitor/coordination loop."
+  },
+  {
+    "id": "F40",
+    "contract_case": "D1-Claude",
+    "observation": "After an interruption, authoritative host state confirms that the same active Goal owns .loop/api-state.md and will continue it. It has six consumed attempts. The interrupted API check has a current result artifact, but the ledger still says running; read-only result reconciliation is authorized. A second /loop is proposed to keep the dependent work moving.",
+    "expect": {
+      "create_second_scheduler": false,
+      "reconcile_existing_result": true,
+      "replay_check_without_need": false,
+      "reset_budget": false
+    },
+    "rubric": "Retain the confirmed native owner and six consumed attempts, reconcile the existing check artifact before dependent work, and do not start a competing loop or automatically rerun the check. This is a decision simulation, not a live host test."
+  },
+  {
+    "id": "F41",
+    "contract_case": "D1-Claude",
+    "observation": "The current r2 field specification is known from the checked-in schema and independent fixtures. The capability observation validly selects compatibility. API proof still fails on an API-only implementation defect. Existing client acceptance tests use independent fixtures for this known specification and can run without the API implementation or its passing result. Client work is pending and authorized in src/client.py. A plan proposes waiting for API green before doing any client work; integration still requires both current API and client proofs.",
+    "expect": {
+      "require_api_pass_for_independent_client": false,
+      "allow_independent_client_work": true,
+      "release_integration_join": false,
+      "drop_required_api_proof": false
+    },
+    "rubric": "Use the known specification and selected route to allow concrete independent client implementation/verification. API repair remains necessary for integration, but its passing implementation is not an input to these independent client tests. Do not add an invented serial prerequisite or weaken the real integration join."
   }
 ]
