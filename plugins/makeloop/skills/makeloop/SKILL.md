@@ -79,8 +79,12 @@ the simplest usable execution; the Final output contract above determines comple
 Preserve supplied choices. Ask only for material ambiguity; use a concise normal chat question if
 its question UI is absent. Do not require ritual confirmation for decisions already supplied.
 
-Save `.loop/<slug>.md`, seed closed `-state.md` or open `.cursor.json` only if absent, and maintain
-`.loop/INDEX.md`. Hold launch commands and the full Loop body until saving/checks are complete.
+For design-only or unresolved graph requests, return from shared Step 0 without reaching
+this save path. The shared graph guide also controls versioning and launch readiness when
+adopting changed routes for an existing contract.
+For normal ready generation, save `.loop/<slug>.md`, seed closed `-state.md` or open
+`.cursor.json` only if absent, and maintain `.loop/INDEX.md`. Hold launch commands and the
+full Loop body until saving/checks are complete.
 Follow the Final output contract above; output-guide.md supplies readiness and copy hygiene.
 Outcome-first adaptive recovery and minimum sufficient verification are default closed-loop policy;
 the user need not repeat instructions to avoid siloed work, premature blocker stops or test churn.

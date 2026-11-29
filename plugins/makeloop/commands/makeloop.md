@@ -71,13 +71,12 @@ Work through the steps below in order.
 
 Classify explicit graph intent before the refine fast path. Read
 `../references/graph-design.md` when the user asks to design, review, edit, or use a graph.
-For material ambiguity, ask only what observation would justify the affected transition.
-After a material user edit, show one concrete before/after outcome, including what now waits
-and what can still proceed; do this for design-only and runnable output, outside paste blocks.
-Design-only or undecided routing returns an editable draft and no launch: do not write a runnable
-contract, index entry or state. A request to generate a runnable loop from an accepted graph follows
-the normal steps; do not ask again about routes the user already authorized. Never treat a request
-to review a running loop as approval to replace its contract.
+For ordinary generation, retain the existing output; do not automatically add an editable
+graph. If a concrete unnecessary wait, missing route, or wrong join would matter, point it out
+briefly without adding a design artifact. Read the same guide if the user then asks to edit it.
+A design-only request or unresolved route must not reach the normal save/refine path. Follow
+the guide for replay and for deliberate adoption as a runnable contract; never treat review of
+a running loop as approval to replace it.
 
 For normal generation or a full redesign, follow `../references/local-learning.md` for one bounded
 personal-learning pass. CC direct command and Codex share this path; do not run it a second time
@@ -432,6 +431,8 @@ repetition and no text after the last fence. File checks alone do not validate t
 
 For graph requests, apply the graph guide's draft/adoption checks before writing. Do not treat a
 missing observation as an unresolved design when its safe branch is already specified.
+The graph guide's version and ownership rules take precedence over same-slug refine when adopting
+changed routes for a contract that is in use or whose use cannot be determined.
 
 Resolve execution readiness inside this invocation using the output guide before emitting any
 launch. Reconcile actual request/contract/state, remaining budget, run ownership and exposed
