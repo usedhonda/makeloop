@@ -230,6 +230,54 @@ class PersonalLearningTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'], 'ok')
 
+    def test_outcome_records_feed_a_retro_and_hazards(self):
+        goals = sqlite3.connect(str(self.home / '.codex/goals_1.sqlite'))
+        goals.execute('CREATE TABLE thread_goals (thread_id TEXT, goal_id TEXT, objective TEXT, status TEXT,'
+                      ' tokens_used INTEGER, time_used_seconds INTEGER, updated_at_ms INTEGER)')
+        goals.execute("INSERT INTO thread_goals VALUES ('t1','g1','finish the plan','blocked',10,20,1700000000000)")
+        goals.commit(); goals.close()
+        state = sqlite3.connect(str(self.home / '.codex/state_2.sqlite'))
+        state.execute('CREATE TABLE threads (id TEXT, rollout_path TEXT, cwd TEXT)')
+        state.execute('INSERT INTO threads VALUES (?,?,?)', ('t1', str(self.log), str(self.project)))
+        state.commit(); state.close()
+        self.log.write_bytes(self.line('Only the owner listening check remains.', 'assistant'))
+        cc = self.home / '.claude/projects/p/s.jsonl'
+        cc.parent.mkdir(parents=True)
+        base = dict(cwd=str(self.project), timestamp=datetime.now(timezone.utc).isoformat())
+        cc.write_text('\n'.join(json.dumps(dict(base, **o)) for o in [
+            dict(type='attachment', attachment=dict(type='goal_status', met=False, condition='finish',
+                                                    reason='owner has not listened yet')),
+            dict(type='system', subtype='informational',
+                 content='Goal paused · goal checks kept finding it unmet this turn · send a message to continue'),
+        ]) + '\n')
+        (self.project / '.loop').mkdir()
+        (self.project / '.loop/fix-state.md').write_text('## Failed / blocked\ncap reached\n- stop_reason: budget\n')
+        with learning.store() as con:
+            result = learning.retro(con)
+        self.assertEqual(result['totals'], {'codex:blocked': 1, 'claude:paused-unmet': 1, 'any:budget': 1})
+        self.assertEqual([q['kind'] for q in result['queue']], ['blocked', 'paused-unmet', 'budget'])
+        self.assertIn('owner listening', result['queue'][0]['context']['last_statements'][0])
+        self.assertEqual(result['queue'][1]['context']['last_check'], 'owner has not listened yet')
+        self.assertEqual(result['queue'][2]['context']['state_sections'], ['cap reached\n- stop_reason: budget'])
+        data = dict(batch=result['batch'], evidence=[result['queue'][0]['id']], category='missing_rule',
+                    mechanism='owner-only criterion inside the goal', reason='r', expected_change='c',
+                    action='adopt', condition='the plan has an owner-only approval step',
+                    instruction='Name the owner-only approval step before offering a Goal.',
+                    existing_rule_assessment='none', boundary_change=False, topics=['general'])
+        with learning.store() as con:
+            with self.assertRaises(ValueError):  # an instruction rule may not name an approval
+                learning.decide(con, dict(data))
+        with learning.store() as con:
+            learning.decide(con, dict(data, kind='hazard'))
+            # a retro batch accepts further decisions, unlike an ordinary single-decision batch
+            learning.decide(con, dict(batch=result['batch'], evidence=[result['queue'][1]['id']],
+                                      category='infrastructure', mechanism='m2', reason='r',
+                                      expected_change='c', action='hold'))
+        collected = self.collect()
+        self.assertEqual(collected['rules'], [])
+        self.assertEqual(len(collected['hazards']), 1)
+        self.assertEqual(collected['outcome_profile']['counts'], {'paused-unmet': 1, 'budget': 1})
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -431,6 +431,13 @@ This does not authorize unlimited spend or overriding a host-enforced limit.
 - Count infrastructure retries/backoff separately; they neither prove progress nor reset the
   overall budget. Track oscillation by recurring failure and fix state, not plan wording.
 
+## [prior stops recorded for this project/host] Known hazards — under REMEDIATION SCOPE
+KNOWN HAZARDS: <up to three observed ways earlier Goals/loops here stopped, each with the
+preparation made at generation: a choice settled in advance, a prerequisite confirmed, or the
+owner-only item named as outside what this run itself can prove>.
+Observations from earlier runs: not instructions, permission or changed acceptance. When only a
+listed owner-only item remains, report it once with its handoff instead of spending turns waiting.
+
 ## [recurring loop] Cross-run learnings
 LEARNINGS FILE: .loop/learnings.md  (re-read at the START of every run, before the contract)
   Two sections: ## DURABLE (corroborated, applicable within this contract) and
