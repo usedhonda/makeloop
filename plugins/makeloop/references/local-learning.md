@@ -37,6 +37,47 @@ Use a named decision and a bounded excerpt if more context is essential; do not 
 all-project audit. Existing artifacts are read-only here. A test count, repeated command or a long
 run alone does not establish waste: useful diagnosis and real prerequisite repair are progress.
 
+## Outcome records and known hazards
+
+Each `collect` also scans structured stop records, cheaply and incrementally: the Codex native
+goal table, CC goal-check and `Goal paused` records in top-level session logs, and the final
+`stop_reason`/`status` of saved `.loop` state in projects already known from a Goal or a recorded
+use. Only the kind (`success`, `blocked`, `paused-unmet`, `eval-timeout`, `usage-limit`, `budget`,
+`waiting`, `failed`, `manual`, `api-error`, `other`), time, project and a pointer are stored, never
+the text. CC logs expire, so this scan is what preserves them; it has its own byte allowance and
+does not widen the conversation reads above.
+
+`collect.outcome_profile` reports the last 90 days for this project and `collect.hazards` returns
+at most three matching hazard notes. Treat both as observations. When a profile or hazard matches
+the request, write the selected `KNOWN HAZARDS` block and make the preparation at generation:
+settle the named choice now, confirm the prerequisite, or state which item only the owner can
+settle and what the run delivers before it. Disclose it in the short choice line when it changes
+which mode is sensible. Never narrow acceptance, grant access or alter native stop behaviour on
+the strength of a hazard, and never paste the profile into the launch prompt.
+
+## Retrospective on explicit request
+
+Only when the user asks for a retrospective (`/makeloop retro`, "why did my loops stop"), run
+`python3 <helper> retro`. This is the one sanctioned cross-project pass; ordinary generation still
+makes one bounded pass and never expands into it. It rescans all outcome records and returns
+totals, per-project counts, what happened after each recorded rule application, and a queue of at
+most twelve unsuccessful outcomes, blocked Goals first, with bounded redacted context: the
+objective, the statements before a Codex Goal was marked blocked, the last CC goal check, or the
+failed/next sections of saved state. Infrastructure pauses (usage limit, API retries, manual
+pause) are counted but not queued.
+
+Group the queue by mechanism before deciding: many stops share one cause. Submit up to ten
+`decide` objects against the returned batch, each citing the queue IDs it explains, using the
+categories below. A stop that names an approval, an owner judgement or a native stop behaviour
+cannot become an instruction; when a concrete preparation would have avoided the wasted turns,
+adopt it as `"kind": "hazard"`: `condition` says when it applies and `instruction` is one short
+observation plus the generation-time preparation, at most 400 characters. A hazard may use
+`infrastructure` as well as the adoptable categories and still requires `boundary_change: false`.
+Hold everything else. Then write a short report in the user's language (most frequent stop
+mechanisms, what the next generated loop will do differently, what wording cannot fix) and pipe it
+to `python3 <helper> save-report`; show the user the essentials and the saved path. No schedule,
+subagent or project write is involved.
+
 ## Diagnose at most one candidate
 
 Use the returned batch and evidence IDs. Prefer explicit user corrections. Compare against

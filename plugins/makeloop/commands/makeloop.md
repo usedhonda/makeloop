@@ -84,6 +84,10 @@ if the entrypoint already did. Use only applicable personal rules, never change 
 acceptance, and continue generation if learning is unavailable. Path/copy-only refines and skill
 maintenance skip it. Record the applied-rule/source digest receipt after saving a new/full contract;
 keep evidence and personal paths out of the final paste prompts. No cron or background agent.
+Use the returned outcome profile and hazards as observations: select `KNOWN HAZARDS` when an
+earlier stop here matches this request, and prepare for it during generation instead of letting the
+run rediscover it. When the user asks for a retrospective (`/makeloop retro`, or why past loops
+stopped), run that reference's retrospective instead of generating a loop.
 
 The trailing text after `/makeloop` is free-form natural language. Read it and extract
 **both** a goal hint **and** any operational directives the user already decided. Whatever
