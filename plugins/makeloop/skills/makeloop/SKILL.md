@@ -53,6 +53,8 @@ For normal generation/full redesign, read `../../references/local-learning.md` o
 bounded delta of this user's real usage, diagnose at most one evidenced issue, and apply only
 relevant personal rules. Learning failure must not block generation. Skip this mode for skill
 maintenance and path/copy-only refinements; never trigger the shared-source self-improvement cron.
+The same pass reports how earlier Goals/loops in this project stopped; prepare for a matching
+hazard at generation. An explicit retrospective request runs that reference's cross-project review.
 
 Use progressive disclosure:
 
